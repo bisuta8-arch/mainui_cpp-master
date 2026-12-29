@@ -30,6 +30,8 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 
 #define LEGACY_VIEWSIZE 0
 
+void UI_SoulnessEffects_Menu( void );
+
 class CMenuVidOptions : public CMenuFramework
 {
 private:
@@ -51,6 +53,7 @@ public:
 	} testImage;
 
 	CMenuPicButton	done;
+	CMenuPicButton	soulnessPage;
 
 #if LEGACY_VIEWSIZE
 	CMenuSlider	screenSize;
@@ -284,6 +287,12 @@ void CMenuVidOptions::_Init( void )
 	AddItem( filtering );
 	AddItem( hudscale );
 	AddItem( testImage );
+
+	soulnessPage.SetNameAndStatus( L( "Soulness Effects" ), L( "Configure Soulness renderer lighting, reflections and post-processing." ) );
+	soulnessPage.SetCoord( 390, 690 );
+	soulnessPage.SetPicture( PC_ADVANCED );
+	soulnessPage.onReleased = VoidCb( UI_SoulnessEffects_Menu );
+	AddItem( soulnessPage );
 
 #if LEGACY_VIEWSIZE
 	screenSize.LinkCvar( "viewsize" );
