@@ -320,6 +320,9 @@ void CMenuVidOptions::Reload()
 	bool gl_active = !strnicmp( EngFuncs::GetCvarString( "r_refdll_loaded" ), "gl", 2 );
 	bool soft_active = !stricmp( EngFuncs::GetCvarString( "r_refdll_loaded" ), "soft" );
 
+	soulnessPage.SetGrayed( !gl_active );
+	soulnessPage.SetInactive( !gl_active );
+
 	detailtex.SetGrayed( !gl_active );
 	detailtex.SetInactive( !gl_active );
 
