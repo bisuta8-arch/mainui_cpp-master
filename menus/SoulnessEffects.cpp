@@ -41,8 +41,6 @@ void CMenuSoulnessEffects::SaveAndPopMenu( void )
 	studioSun.WriteCvar();
 	sun.WriteCvar();
 	bumpReflection.WriteCvar();
-	sunAmbient.WriteCvar();
-	daytime.WriteCvar();
 
 	bloom.WriteCvar();
 	ssr.WriteCvar();
@@ -51,6 +49,8 @@ void CMenuSoulnessEffects::SaveAndPopMenu( void )
 	reflectionIntensity.WriteCvar();
 #if defined(_WIN32)
 	godrays.WriteCvar();
+	sunAmbient.WriteCvar();
+	daytime.WriteCvar();
 	godraysIntensity.WriteCvar();
 	daytimeSpeed.WriteCvar();
 	daytimeTime.WriteCvar();
