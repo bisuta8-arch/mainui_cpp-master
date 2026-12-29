@@ -19,24 +19,27 @@ public:
 private:
 	void _Init() override;
 
-	CMenuCheckBox master, godrays, pbr, glossiness, reflection, studioSun;
-	CMenuCheckBox sun, sunAmbient, daytime, bumpReflection, sunshaftsGI, reserved;
+	CMenuCheckBox master, pbr, glossiness, reflection, studioSun;
+	CMenuCheckBox sun, bumpReflection;
+#if defined(_WIN32)
+	CMenuCheckBox godrays, sunAmbient, daytime;
+#endif
 	CMenuSlider bloom, ssr, sunshafts, gi;
-	CMenuSlider reflectionIntensity, godraysIntensity, daytimeSpeed, daytimeTime;
+	CMenuSlider reflectionIntensity;
+#if defined(_WIN32)
+	CMenuSlider godraysIntensity, daytimeSpeed, daytimeTime;
+#endif
 	CMenuPicButton done;
 };
 
 void CMenuSoulnessEffects::SaveAndPopMenu( void )
 {
 	master.WriteCvar();
-	godrays.WriteCvar();
 	pbr.WriteCvar();
 	glossiness.WriteCvar();
 	reflection.WriteCvar();
 	studioSun.WriteCvar();
 	sun.WriteCvar();
-	sunAmbient.WriteCvar();
-	daytime.WriteCvar();
 	bumpReflection.WriteCvar();
 
 	bloom.WriteCvar();
@@ -44,9 +47,6 @@ void CMenuSoulnessEffects::SaveAndPopMenu( void )
 	sunshafts.WriteCvar();
 	gi.WriteCvar();
 	reflectionIntensity.WriteCvar();
-	godraysIntensity.WriteCvar();
-	daytimeSpeed.WriteCvar();
-	daytimeTime.WriteCvar();
 
 	CMenuFramework::SaveAndPopMenu();
 }
@@ -67,16 +67,18 @@ void CMenuSoulnessEffects::_Init( void )
 	AddItem( item )
 
 	SOULNESS_CHECKBOX( master, "Soulness Renderer", "r_soulness", 72, 250 );
-	SOULNESS_CHECKBOX( godrays, "God Rays", "r_soulness_godrays", 72, 292 );
-	SOULNESS_CHECKBOX( pbr, "Studio PBR Materials", "r_soulness_pbr", 72, 334 );
-	SOULNESS_CHECKBOX( glossiness, "Glossiness Maps", "r_soulness_glossiness", 72, 376 );
-	SOULNESS_CHECKBOX( reflection, "Studio Reflections", "r_soulness_reflection", 72, 418 );
-	SOULNESS_CHECKBOX( studioSun, "Studio Sun Lighting", "r_studio_sun", 72, 460 );
+	SOULNESS_CHECKBOX( pbr, "Studio PBR Materials", "r_soulness_pbr", 72, 292 );
+	SOULNESS_CHECKBOX( glossiness, "Glossiness Maps", "r_soulness_glossiness", 72, 334 );
+	SOULNESS_CHECKBOX( reflection, "Studio Reflections", "r_soulness_reflection", 72, 376 );
+	SOULNESS_CHECKBOX( studioSun, "Studio Sun Lighting", "r_studio_sun", 72, 418 );
 
 	SOULNESS_CHECKBOX( sun, "BSP Sun Lighting", "r_sun_allowed", 360, 250 );
-	SOULNESS_CHECKBOX( sunAmbient, "Sun Ambient Fill", "r_sun_ambient", 360, 292 );
-	SOULNESS_CHECKBOX( daytime, "Dynamic Day / Night", "r_sun_daytime", 360, 334 );
-	SOULNESS_CHECKBOX( bumpReflection, "Bump Reflections", "r_studio_bump_reflection", 360, 376 );
+	SOULNESS_CHECKBOX( bumpReflection, "Bump Reflections", "r_studio_bump_reflection", 360, 292 );
+#if defined(_WIN32)
+	SOULNESS_CHECKBOX( godrays, "God Rays", "r_soulness_godrays", 360, 334 );
+	SOULNESS_CHECKBOX( sunAmbient, "Sun Ambient Fill", "r_sun_ambient", 360, 376 );
+	SOULNESS_CHECKBOX( daytime, "Dynamic Day / Night", "r_sun_daytime", 360, 418 );
+#endif
 #undef SOULNESS_CHECKBOX
 
 #define SOULNESS_SLIDER(item, label, cvar, minval, maxval, step, x, y) \
@@ -92,9 +94,11 @@ void CMenuSoulnessEffects::_Init( void )
 	SOULNESS_SLIDER( gi, "Indirect Lighting", "r_soulness_gi", 0.0f, 1.0f, 0.05f, 72, 670 );
 
 	SOULNESS_SLIDER( reflectionIntensity, "Reflection Intensity", "r_soulness_reflection_intensity", 0.0f, 3.0f, 0.05f, 360, 535 );
+#if defined(_WIN32)
 	SOULNESS_SLIDER( godraysIntensity, "God Rays Intensity", "r_soulness_godrays_intensity", 0.0f, 2.0f, 0.05f, 360, 580 );
 	SOULNESS_SLIDER( daytimeSpeed, "Day / Night Speed", "r_sun_daytime_speed", 0.0f, 4.0f, 0.1f, 360, 625 );
 	SOULNESS_SLIDER( daytimeTime, "Starting Time (Hours)", "r_sun_daytime_time", 0.0f, 24.0f, 0.25f, 360, 670 );
+#endif
 #undef SOULNESS_SLIDER
 
 	AddItem( banner );
