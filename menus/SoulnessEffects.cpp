@@ -74,7 +74,7 @@ void CMenuSoulnessEffects::_Init( void )
 	item.LinkCvar( cvar ); \
 	AddItem( item )
 
-	SOULNESS_CHECKBOX( master, "Soulness Renderer", "r_soulness", 72, 250 );
+	SOULNESS_CHECKBOX( master, "Soulness Post-processing", "r_soulness", 72, 250 );
 	SOULNESS_CHECKBOX( pbr, "Studio PBR Materials", "r_soulness_pbr", 72, 292 );
 	SOULNESS_CHECKBOX( glossiness, "Glossiness Maps", "r_soulness_glossiness", 72, 334 );
 	SOULNESS_CHECKBOX( reflection, "Studio Reflections", "r_soulness_reflection", 72, 376 );
