@@ -291,7 +291,7 @@ void CMenuVidOptions::_Init( void )
 	soulnessPage.SetNameAndStatus( L( "Soulness Effects" ), L( "Configure Soulness renderer lighting, reflections and post-processing." ) );
 	soulnessPage.SetCoord( 390, 690 );
 	soulnessPage.SetPicture( PC_ADVANCED );
-	soulnessPage.onReleased = VoidCb( UI_SoulnessEffects_Menu );
+	soulnessPage.onReleased = UI_SoulnessEffects_Menu;
 	AddItem( soulnessPage );
 
 #if LEGACY_VIEWSIZE
