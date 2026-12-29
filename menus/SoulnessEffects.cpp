@@ -41,12 +41,20 @@ void CMenuSoulnessEffects::SaveAndPopMenu( void )
 	studioSun.WriteCvar();
 	sun.WriteCvar();
 	bumpReflection.WriteCvar();
+	sunAmbient.WriteCvar();
+	daytime.WriteCvar();
 
 	bloom.WriteCvar();
 	ssr.WriteCvar();
 	sunshafts.WriteCvar();
 	gi.WriteCvar();
 	reflectionIntensity.WriteCvar();
+#if defined(_WIN32)
+	godrays.WriteCvar();
+	godraysIntensity.WriteCvar();
+	daytimeSpeed.WriteCvar();
+	daytimeTime.WriteCvar();
+#endif
 
 	CMenuFramework::SaveAndPopMenu();
 }
@@ -88,10 +96,10 @@ void CMenuSoulnessEffects::_Init( void )
 	item.LinkCvar( cvar ); \
 	AddItem( item )
 
-	SOULNESS_SLIDER( bloom, "Bloom Strength", "r_soulness_bloom", 0.0f, 2.0f, 0.05f, 72, 535 );
+	SOULNESS_SLIDER( bloom, "Bloom Strength", "r_soulness_bloom", 0.0f, 1.5f, 0.05f, 72, 535 );
 	SOULNESS_SLIDER( ssr, "Screen Space Reflections", "r_soulness_ssr", 0.0f, 1.0f, 0.05f, 72, 580 );
-	SOULNESS_SLIDER( sunshafts, "Sun Shafts", "r_soulness_sunshafts", 0.0f, 1.0f, 0.05f, 72, 625 );
-	SOULNESS_SLIDER( gi, "Indirect Lighting", "r_soulness_gi", 0.0f, 1.0f, 0.05f, 72, 670 );
+	SOULNESS_SLIDER( sunshafts, "Sun Shafts", "r_soulness_sunshafts", 0.0f, 1.5f, 0.05f, 72, 625 );
+	SOULNESS_SLIDER( gi, "Indirect Lighting", "r_soulness_gi", 0.0f, 1.5f, 0.05f, 72, 670 );
 
 	SOULNESS_SLIDER( reflectionIntensity, "Reflection Intensity", "r_soulness_reflection_intensity", 0.0f, 3.0f, 0.05f, 360, 535 );
 #if defined(_WIN32)
