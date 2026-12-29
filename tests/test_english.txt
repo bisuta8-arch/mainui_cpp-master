@@ -1,0 +1,10 @@
+﻿"lang"
+{
+"Language" "English"
+"Tokens"
+{
+"test1" "meow"
+"test2" "meowmeow"
+"testtest" "nyan"
+}
+}
