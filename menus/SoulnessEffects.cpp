@@ -19,7 +19,7 @@ public:
 private:
 	void _Init() override;
 
-	CMenuCheckBox master, pbr, glossiness, reflection, studioSun;
+	CMenuCheckBox renderer, master, pbr, glossiness, reflection, studioSun;
 	CMenuCheckBox sun, bumpReflection;
 #if defined(_WIN32)
 	CMenuCheckBox godrays, sunAmbient, daytime;
@@ -34,6 +34,7 @@ private:
 
 void CMenuSoulnessEffects::SaveAndPopMenu( void )
 {
+	renderer.WriteCvar();
 	master.WriteCvar();
 	pbr.WriteCvar();
 	glossiness.WriteCvar();
@@ -74,6 +75,7 @@ void CMenuSoulnessEffects::_Init( void )
 	item.LinkCvar( cvar ); \
 	AddItem( item )
 
+	SOULNESS_CHECKBOX( renderer, "Enable Soulness Renderer", "gl_renderer", 72, 205 );
 	SOULNESS_CHECKBOX( master, "Soulness Post-processing", "r_soulness", 72, 250 );
 	SOULNESS_CHECKBOX( pbr, "Studio PBR Materials", "r_soulness_pbr", 72, 292 );
 	SOULNESS_CHECKBOX( glossiness, "Glossiness Maps", "r_soulness_glossiness", 72, 334 );
